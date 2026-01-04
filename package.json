@@ -1,0 +1,46 @@
+{
+  "name": "bread-crumbs",
+  "displayName": "Bread Crumbs",
+  "description": "Bread Crumbs Language Support",
+  "icon": "assets/logo.png",
+  "version": "0.0.1",
+  "publisher": "Brx4D",
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "breacrumbs", "brc", "Bread Crumbs", "bread", "crumbs"
+  ],
+  "galleryBanner": {
+    "color": "#000000",
+    "theme": "dark"
+  },
+  "license": "MIT",
+  "contributes": {
+    "languages": [
+      {
+        "id": "breadcrumbs",
+        "aliases": ["Bread-Crumbs","brc"],
+        "extensions": [".brc"],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "assets/icon.svg",
+          "dark": "assets/icon.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "breadcrumbs",
+        "scopeName": "source.brc",
+        "path": "./syntaxes/.tmLanguage.json"
+      }
+    ]
+  },
+  "dependencies": {
+    "vsce": "^2.15.0"
+  }
+}

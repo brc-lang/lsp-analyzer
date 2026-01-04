@@ -1,0 +1,411 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "BreadCrumbs Programming Language",
+	"patterns": [
+        {"include": "#multiline-comment"},
+        {"include": "#doc-comment"},
+        {"include": "#comment"},
+        {"include": "#decorator"},
+        {"include": "#function-declaration"},
+        {"include": "#struct-declaration"},
+        {"include": "#enum-declaration"},
+        {"include": "#trait-declaration"},
+        {"include": "#import-declaration"},
+        {"include": "#type-alias"},
+        {"include": "#lambda"},
+        {"include": "#statement"},
+        {"include": "#datatype"},
+        {"include": "#expression"},
+        {"include": "#raw-string"},
+        {"include": "#number"},
+        {"include": "#boolean"},
+        {"include": "#language-constant"},
+        {"include": "#ident-type"},
+        {"include": "#ident-constant"},
+        {"include": "#ident-aggregate"},
+        {"include": "#ident-function"},
+        {"include": "#ident-regular"},
+        {"include": "#operator"}
+	],
+	"repository": {
+		"multiline-comment": {
+			"name": "comment.block.brc",
+			"begin": "#\\#",
+			"end": "\\##",
+			"patterns": [
+				{
+					"include": "#multiline-comment"
+				}
+			]
+		},
+		"doc-comment": {
+			"name": "comment.block.brc",
+			"begin": "#\\[",
+			"end": "\\]#",
+			"patterns": [
+				{
+					"include": "#doc-comment"
+				}
+			]
+		},
+		"comment": {
+			"name": "comment.line.number-sign.brc",
+			"begin": "#",
+			"end": "$\\n?",
+			"patterns": [
+				{
+					"name": "punctuation.definition.comment.brc",
+					"match": "#"
+				}
+			]
+		},
+		"decorator": {
+			"name": "meta.decorator.brc",
+			"begin": "@",
+			"end": "(?=[\\n\\r])",
+			"beginCaptures": {
+				"0": {"name": "punctuation.definition.decorator.brc"}
+			},
+			"patterns": [
+				{
+					"name": "entity.name.function.decorator.brc",
+					"match": "[a-zA-Z_][a-zA-Z0-9_]*"
+				},
+				{"include": "#expression"}
+			]
+		},
+		"statement": {
+			"patterns": [
+				{
+					"name": "keyword.control.flow.brc",
+					"match": "\\b(if|elif|else|while|for|loop|break|continue|return)\\b"
+				},
+				{
+					"name": "keyword.control.conditional.brc",
+					"match": "\\b(match|case|default)\\b"
+				},
+				{
+					"name": "keyword.control.exception.brc",
+					"match": "\\b(try|catch|throw|finally)\\b"
+				},
+				{
+					"name": "keyword.other.brc",
+					"match": "\\b(import|module)\\b"
+				},
+				{
+					"name": "storage.modifier.brc",
+					"match": "\\b(var|const|final|static)\\b"
+				},
+				{
+					"name": "keyword.control.async.brc",
+					"match": "\\b(async|await|yield)\\b"
+				}
+			]
+		},
+		"function-declaration": {
+			"name": "meta.function.brc",
+			"begin": "\\b(func)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?:<([^>]+)>)?\\s*\\(",
+			"beginCaptures": {
+				"1": {"name": "storage.type.function.brc"},
+				"2": {"name": "entity.name.function.brc"},
+				"3": {"patterns": [{"include": "#generic-parameters"}]}
+			},
+			"end": "\\)",
+			"patterns": [
+				{"include": "#parameters"}
+			]
+		},
+		"struct-declaration": {
+			"name": "meta.struct.brc",
+			"begin": "\\b(struct)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?:<([^>]+)>)?",
+			"beginCaptures": {
+				"1": {"name": "storage.type.struct.brc"},
+				"2": {"name": "entity.name.type.struct.brc"},
+				"3": {"patterns": [{"include": "#generic-parameters"}]}
+			},
+			"end": "(?<=\\})|(?=[\\n;])",
+			"patterns": [
+				{"include": "$self"}
+			]
+		},
+		"enum-declaration": {
+			"name": "meta.enum.brc",
+			"begin": "\\b(enum)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?:<([^>]+)>)?",
+			"beginCaptures": {
+				"1": {"name": "storage.type.enum.brc"},
+				"2": {"name": "entity.name.type.enum.brc"},
+				"3": {"patterns": [{"include": "#generic-parameters"}]}
+			},
+			"end": "(?<=\\})|(?=[\\n;])",
+			"patterns": [
+				{"include": "$self"}
+			]
+		},
+		"trait-declaration": {
+			"name": "meta.trait.brc",
+			"begin": "\\b(trait)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?:<([^>]+)>)?",
+			"beginCaptures": {
+				"1": {"name": "storage.type.trait.brc"},
+				"2": {"name": "entity.name.type.trait.brc"},
+				"3": {"patterns": [{"include": "#generic-parameters"}]}
+			},
+			"end": "(?<=\\})|(?=[\\n;])",
+			"patterns": [
+				{"include": "$self"}
+			]
+		},
+        "import-declaration": {
+            "name": "meta.import.brc",
+            "begin": "\\b(import|from|use)\\b",
+            "beginCaptures": {
+                "1": {"name": "storage.type.import.brc"}
+            },
+            "end": "(?=[\\n;])",
+            "patterns": [
+                {"name": "string.quoted.double.brc",
+                    "begin": "\"",
+                    "end": "\"",
+                    "beginCaptures": {
+                        "0": {"name": "punctuation.definition.string.begin.brc"}
+                    },
+                    "endCaptures": {
+                        "0": {"name": "punctuation.definition.string.end.brc"}
+                    }
+                }
+            ]
+        },
+		"type-alias": {
+			"name": "meta.type.alias.brc",
+			"match": "\\b(type)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*=",
+			"captures": {
+				"1": {"name": "storage.type.brc"},
+				"2": {"name": "entity.name.type.brc"}
+			}
+		},
+		"lambda": {
+			"name": "meta.function.lambda.brc",
+			"begin": "\\|",
+			"end": "\\|",
+			"beginCaptures": {
+				"0": {"name": "punctuation.definition.parameters.begin.brc"}
+			},
+			"endCaptures": {
+				"0": {"name": "punctuation.definition.parameters.end.brc"}
+			},
+			"patterns": [
+				{"include": "#parameters"}
+			]
+		},
+		"parameters": {
+			"patterns": [
+				{
+					"name": "meta.parameter.brc",
+					"match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*:\\s*([a-zA-Z_][a-zA-Z0-9_<>\\[\\]]*)",
+					"captures": {
+						"1": {"name": "variable.parameter.brc"},
+						"2": {"name": "storage.type.brc"}
+					}
+				},
+				{
+					"name": "variable.parameter.brc",
+					"match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\b"
+				}
+			]
+		},
+		"generic-parameters": {
+			"patterns": [
+				{
+					"name": "entity.name.type.parameter.brc",
+					"match": "\\b[A-Z][a-zA-Z0-9_]*\\b"
+				}
+			]
+		},
+		"datatype": {
+			"patterns": [
+				{
+					"name": "storage.type.primitive.brc",
+					"match": "\\b(int|i8|i16|i32|i64|uint|u8|u16|u32|u64|float|f32|f64|str|bool|char|void|any|never)\\b"
+				},
+				{
+					"name": "storage.type.collection.brc",
+					"match": "\\b(pointer|ptr)\\b"
+				}
+			]
+		},
+		"operator": {
+			"patterns": [
+				{
+					"name": "keyword.operator.range.brc",
+					"match": "\\.\\.=?|\\.\\."
+				},
+				{
+					"name": "keyword.operator.assignment.brc",
+					"match": "=|\\+=|\\-=|\\*=|\\/=|\\%="
+				},
+				{
+					"name": "keyword.operator.comparison.brc",
+					"match": "==|!=|<=|>=|<|>"
+				},
+				{
+					"name": "keyword.operator.logical.brc",
+					"match": "&&|\\|\\||!"
+				},
+				{
+					"name": "keyword.operator.arithmetic.brc",
+					"match": "\\+|\\-|\\*|\\/|\\%|\\*\\*"
+				},
+				{
+					"name": "keyword.operator.other.brc",
+					"match": "\\?|::|->|=>|\\.|::|\\?\\."
+				}
+			]
+		},
+		"string": {
+			"name": "string.quoted.double.brc",
+			"begin": "\"",
+			"end": "\"",
+			"beginCaptures": {
+				"0": {"name": "punctuation.definition.string.begin.brc"}
+			},
+			"endCaptures": {
+				"0": {"name": "punctuation.definition.string.end.brc"}
+			},
+			"patterns": [
+				{
+					"name": "constant.character.escape.brc",
+					"match": "\\\\([\\\\\"'nrtbf0]|x[0-9a-fA-F]{2}|u\\{[0-9a-fA-F]+\\})"
+				},
+				{
+					"name": "meta.template.expression.brc",
+					"begin": "\\{",
+					"end": "\\}",
+					"beginCaptures": {
+						"0": {"name": "punctuation.definition.template-expression.begin.brc"}
+					},
+					"endCaptures": {
+						"0": {"name": "punctuation.definition.template-expression.end.brc"}
+					},
+					"patterns": [
+						{"include": "#expression"}
+					]
+				}
+			]
+		},
+		"string-single": {
+			"name": "string.quoted.single.brc",
+			"begin": "'",
+			"end": "'",
+			"beginCaptures": {
+				"0": {"name": "punctuation.definition.string.begin.brc"}
+			},
+			"endCaptures": {
+				"0": {"name": "punctuation.definition.string.end.brc"}
+			},
+			"patterns": [
+				{
+					"name": "constant.character.escape.brc",
+					"match": "\\\\([\\\\\"'nrtbf0]|x[0-9a-fA-F]{2}|u\\{[0-9a-fA-F]+\\})"
+				}
+			]
+		},
+		"raw-string": {
+			"name": "string.quoted.raw.brc",
+			"begin": "r(#*)\"",
+			"end": "\"\\1",
+			"beginCaptures": {
+				"0": {"name": "punctuation.definition.string.begin.brc"}
+			},
+			"endCaptures": {
+				"0": {"name": "punctuation.definition.string.end.brc"}
+			}
+		},
+		"character": {
+			"name": "string.quoted.character.brc",
+			"begin": "'",
+			"end": "'",
+			"beginCaptures": {
+				"0": {"name": "punctuation.definition.char.begin.brc"}
+			},
+			"endCaptures": {
+				"0": {"name": "punctuation.definition.char.end.brc"}
+			},
+			"patterns": [
+				{
+					"name": "constant.character.escape.brc",
+					"match": "\\\\([\\\\\"'nrtbf0]|x[0-9a-fA-F]{2}|u\\{[0-9a-fA-F]+\\})"
+				}
+			]
+		},
+		"number": {
+			"name": "constant.numeric.brc",
+			"patterns": [
+				{
+					"name": "constant.numeric.hex.brc",
+					"match": "\\b0x[0-9a-fA-F_]+([iu](8|16|32|64)?|f(32|64))?\\b"
+				},
+				{
+					"name": "constant.numeric.binary.brc",
+					"match": "\\b0b[01_]+([iu](8|16|32|64)?)?\\b"
+				},
+				{
+					"name": "constant.numeric.octal.brc",
+					"match": "\\b0o[0-7_]+([iu](8|16|32|64)?)?\\b"
+				},
+				{
+					"name": "constant.numeric.float.brc",
+					"match": "\\b\\d[\\d_]*\\.\\d[\\d_]*([eE][+-]?\\d[\\d_]*)?(f(32|64))?\\b"
+				},
+				{
+					"name": "constant.numeric.decimal.brc",
+					"match": "\\b\\d[\\d_]*([iu](8|16|32|64)?)?\\b"
+				}
+			]
+		},
+		"boolean": {
+			"name": "constant.language.boolean.brc",
+			"match": "\\b(true|false)\\b"
+		},
+		"language-constant": {
+			"name": "constant.language.brc",
+			"match": "\\b(null|nil|undefined|None|self|Self|super)\\b"
+		},
+		"ident-type": {
+			"name": "entity.name.type.brc",
+			"match": "\\b[A-Z][a-zA-Z0-9_]*\\b"
+		},
+		"ident-constant": {
+			"name": "variable.other.constant.brc",
+			"match": "\\b[A-Z][A-Z0-9_]*\\b"
+		},
+		"ident-aggregate": {
+			"name": "meta.bracket.brc",
+			"match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\s*\\[",
+			"captures": {
+				"0": {"patterns": [{"include": "#ident-regular"}]}
+			}
+		},
+		"ident-function": {
+			"name": "entity.name.function.call.brc",
+			"match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\s*(?=\\()"
+		},
+		"ident-regular": {
+			"name": "variable.other.brc",
+			"match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\b"
+		},
+		"expression": {
+			"patterns": [
+				{"include": "#comment"},
+				{"include": "#string"},
+				{"include": "#string-single"},
+				{"include": "#character"},
+				{"include": "#number"},
+				{"include": "#boolean"},
+				{"include": "#language-constant"},
+				{"include": "#operator"},
+				{"include": "#ident-function"},
+				{"include": "#ident-regular"}
+			]
+		}
+	},
+	"scopeName": "source.brc"
+}
